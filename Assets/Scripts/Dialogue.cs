@@ -11,6 +11,7 @@ public class Dialogue : MonoBehaviour
 
     [SerializeField] private UnityEvent onStartDialogue;
     [SerializeField] private UnityEvent onEndDialogue;
+    [SerializeField] private UnityEvent onDialogue;
 
     private int currentIndex = -1;
 
@@ -22,6 +23,7 @@ public class Dialogue : MonoBehaviour
         {
             onStartDialogue?.Invoke();
             nextButton?.onClick.AddListener(NextDialogue);
+            onDialogue?.Invoke();
         }
         
         // Move to the next item in the list of dialogue-lines
@@ -30,6 +32,7 @@ public class Dialogue : MonoBehaviour
         if (currentIndex < dialogue.Count)
         {
             textBox.text = dialogue[currentIndex];
+            onDialogue?.Invoke();
         }
         // If we are at the end of the list: run the onEndDialogue-event, reset the index (so that the dialogue can be restarted) and remove this dialog from the next-button
         else
