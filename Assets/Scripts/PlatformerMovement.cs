@@ -85,6 +85,12 @@ public class PlatformerMovement : MonoBehaviour
             else if (moveInput.x < -0.01f)
                 spriteRenderer.flipX = true;
         }
+
+
+        if (moveInput.x == 0f)
+        {
+            animator.SetBool("IsMoving",false);
+        }
     }
 
     private void FixedUpdate()
@@ -152,6 +158,8 @@ public class PlatformerMovement : MonoBehaviour
         if (controlEnabled)
         {
             moveInput = context.ReadValue<Vector2>().normalized;
+
+            animator.SetBool("IsMoving", true);
         }
         else
         {
@@ -176,4 +184,6 @@ public class PlatformerMovement : MonoBehaviour
             jumpInput = false;
         }
     }
+
+
 }
